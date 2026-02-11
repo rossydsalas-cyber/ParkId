@@ -1,0 +1,332 @@
+/* 🎨 Estilos Generales y Reseteo */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f9; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+}
+
+/* 🖼️ Estilos del Bloque Superior (Logo y H1) */
+.app-header {
+    text-align: center;
+    margin-top: 30px; 
+    /* Aumentamos el margen inferior para separar el H1 de la tarjeta */
+    margin-bottom: 25px; 
+}
+
+.logo {
+    background-color: #4a54ff;
+    color: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 5px 0; /* Un poco de margen inferior para separarse del h1 */
+    box-shadow: 0 5px 15px rgba(74, 84, 255, 0.4);
+}
+
+h1 {
+    font-size: 24px;
+    /* 🚨 ESTILO DE H1 (ParkID) FUERA DE LA TARJETA 🚨 */
+    margin: 0;
+    color: #333333;
+    margin-top: 20px;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+/* 🚨 CONTENEDOR DE TÍTULOS DENTRO DE LA TARJETA 🚨 */
+.card-titles {
+    text-align: center;
+    /* Quitamos el padding superior y ajustamos el inferior */
+    padding: 0 15px 15px 15px; 
+    margin-top: 5px;
+}
+
+h2 {
+    /* 🚨 ESTILOS MODIFICADOS PARA "CREAR CUENTA" 🚨 */
+    font-size: 25px; 
+    color: #333333;
+    margin-top: 0;
+    font-weight: 400; /* Más delgado que 'bold' */
+}
+
+p.info-text {
+    text-align: center;
+    font-size: 12px;
+    color: #777777;
+    /* 🚨 ESTILO DE P.INFO-TEXT DENTRO DE LA TARJETA 🚨 */
+    font-size: 14px;
+    color: #777777;
+    margin: 5px 0 0 0;
+}
+
+/* 🧱 Estilos de la Tarjeta Principal (main.form-card) */
+main.form-card {
+    background-color: #ffffff;
+    /* Reducimos el padding superior porque los títulos ya tienen su propio padding interno */
+    padding: 15px 15px 15px 15px; 
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    margin-bottom: 50px; /* Separación del footer */
+}
+
+/* 📝 Estilos de la Sección de Formulario (section) - La "sub-tarjeta" */
+.form-section { 
+    background-color: #f7f9fd;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    margin: 0;
+}
+
+/* --- ESTILOS DE FORMULARIO (COLUMNAS) --- */
+
+/* Fila de campos (para 2 columnas) */
+.input-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Contenedor de cada campo (fieldset) */
+.input-field {
+    flex: 1; 
+    min-width: 0;
+    position: relative; 
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+form label {
+    display: block;
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Estilos de los inputs de texto/número/password/email */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e4eb;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: #ffffff; 
+    
+    /* Para selects */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Flecha personalizada para Selects */
+.select-wrap::after {
+    content: '▼';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(10%) translateX(-50%); 
+    font-size: 10px;
+    color: #aaa;
+    pointer-events: none;
+    z-index: 3;
+}
+
+input:focus,
+select:focus {
+    border-color: #4a54ff;
+}
+
+/* --- ESTILOS DE SECCIONES INFERIORES --- */
+
+.full-width-section {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px 0;
+}
+
+/* Separador (Línea gris entre campos y checkboxes) */
+.separator-line {
+    border-top: 1px solid #e0e4eb;
+}
+
+/* Checkboxes y grupos */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #555555;
+    cursor: pointer;
+}
+
+/* 🚨 ESTILO NATIVO AZUL PARA TODOS LOS CHECKBOXES 🚨 */
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    accent-color: #4a54ff; 
+}
+/* ----------------------------------------------------------- */
+
+
+/* --- LÓGICA DE MOSTRAR/OCULTAR SEGUNDO VEHÍCULO (CSS PURO) --- */
+
+/* 1. Ocultamos la sección de campos adicionales por defecto */
+.segundo-vehiculo-campos {
+    max-height: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease-out, margin-bottom 0.4s ease-out, opacity 0.4s;
+    pointer-events: none; 
+}
+
+/* 2. Mostramos la sección cuando el CHECKBOX DEL MISMO NIVEL ESTÁ MARCADO */
+.checkbox-toggle-wrapper:has(#toggle-segundo-vehiculo:checked) + .segundo-vehiculo-campos {
+    max-height: 200px;
+    margin-bottom: 15px;
+    opacity: 1;
+    pointer-events: auto;
+}
+/* ----------------------------------------------------------- */
+
+
+/* Sección de Términos (con botón secundario) */
+.terms-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e0e4eb;
+}
+
+.secondary-link-btn {
+    color: #4a54ff;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 5px;
+}
+
+/* 🔘 Estilos del Botón Principal (Crear cuenta) */
+button[type="submit"] {
+    width: 100%;
+    padding: 7px; 
+    background: linear-gradient(90deg, #3928f0, #4a54ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    box-shadow: 0 4px 10px rgba(57, 40, 240, 0.3);
+    margin-top: 20px;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.9;
+}
+
+/* Enlace inferior de Login */
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #777777;
+}
+
+.login-link a {
+    color: #4a54ff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* 👣 Estilos del Pie de Página (footer) */
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #aaaaaa;
+}
+
+/* 🛑 ESTILOS DEL TRUCO CLICK-OUTSIDE (sin divs) 🛑 */
+
+#mensaje-error-activar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+#mensaje-error-activar:target {
+    display: block;
+}
+
+#mensaje-error {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #ff9800;
+    z-index: 11;
+    width: 250px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+#mensaje-error strong {
+    color: #333;
+    display: block;
+    font-weight: bold;
+}
+
+#mensaje-error span {
+    color: #ff9800;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+/* Responsive para que los campos se apilen en móviles */
+@media (max-width: 480px) {
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .input-row .input-field {
+        margin-bottom: 10px;
+    }
+}

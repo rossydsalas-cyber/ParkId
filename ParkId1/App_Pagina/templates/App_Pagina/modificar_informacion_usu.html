@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Modificar Información</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/modificar_informacion_usu.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+        
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="page-content">
+        
+        <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="back-link">
+            ← Volver al inicio
+        </a>
+        
+        <div class="card-titles">
+            <h2>Modificar información</h2>
+            <p class="info-text">Actualiza tus datos personales</p>
+        </div>
+        
+        <section class="form-card"> 
+            
+            <h3 class="card-subtitle">Editar datos personales</h3>
+            
+            <section class="form-section">
+                <form action="#" method="post">
+                    
+                    <article class="input-row">
+                        <fieldset class="input-field select-wrap readonly-group">
+                            <label for="nombres">Nombres y apellidos (No editable)</label>
+                            <input type="text" id="nombres" value="👤 Juan Pérez" readonly>
+                        </fieldset>
+                        <fieldset class="input-field select-wrap readonly-group">
+                            <label for="tipo-doc">Tipo de documento (No editable)</label>
+                            <input type="text" id="tipo-doc" value="🪪 Cédula Ciudadanía" readonly>
+                        </fieldset>
+                    </article>
+
+                    <article class="input-row">
+                        <fieldset class="input-field select-wrap readonly-group">
+                            <label for="num-doc">Número de documento (No editable)</label>
+                            <input type="number" id="num-doc" value="1234567890" readonly>
+                        </fieldset>
+                        <fieldset class="input-field select-wrap">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="✉️ ejemplo@correo.com" value="✉️ juan.perez@email.com" required>
+                        </fieldset>
+                    </article>
+                    
+                    <article class="input-row">
+                        <fieldset class="input-field select-wrap">
+                            <label for="telefono">Contacto</label>
+                            <input type="number" id="telefono" placeholder="📞 3001234567" value="📞3001234567" required>
+                        </fieldset>
+                        <fieldset class="input-field select-wrap">
+                            <label for="tipo-vehiculo">Tipo de vehículo</label>
+                            <select id="tipo-vehiculo">
+                                <option value="carro" selected>Automóvil</option>
+                                <option value="moto">Motocicleta</option>
+                                <option value="bici">Bicicleta</option>
+                                <option value="elec">Scooter</option>
+                                <option value="elec">Moto Eléctrica</option>
+                            </select>
+                        </fieldset>
+                    </article>
+
+                    <article class="input-row">
+                        <fieldset class="input-field">
+                            <label for="placa">Placa</label>
+                            <input type="text" id="placa" placeholder="ABC123" value="🚗 ABC123" required>
+                        </fieldset>
+                        <fieldset class="input-field"></fieldset> 
+                    </article>
+
+                    <section class="full-width-section separator-line checkbox-toggle-wrapper">
+                        <p>Segundo vehículo</p>
+                        <label for="toggle-segundo-vehiculo" class="secondary-link-btn" style="text-decoration:none;">
+                            <input type="checkbox" name="segundo-vehiculo-toggle" id="toggle-segundo-vehiculo" style="display:none;">
+                            <span class="btn-text">+ Agregar segundo vehículo</span>
+                        </label>
+                    </section>
+                    
+                    <article class="segundo-vehiculo-campos">
+                        <article class="input-row">
+                            <fieldset class="input-field select-wrap">
+                                <label for="tipo-vehiculo2">Tipo de vehículo 2</label>
+                                <select id="tipo-vehiculo2">
+                                    <option value="">Seleccionar</option>
+                                    <option value="carro">Automóvil</option>
+                                    <option value="moto">Motocicleta</option>
+                                    <option value="moto">Bicicleta</option>
+                                    <option value="elec">Scooter</option>
+                                    <option value="elec">Moto Eléctrica</option>
+                                </select>
+                            </fieldset>
+                            <fieldset class="input-field">
+                                <label for="placa2">Placa 2</label>
+                                <input type="text" id="placa2" placeholder="🚗 XYZ789" required>
+                            </fieldset>
+                        </article>
+                    </article>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-ghost">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar cambios</button>
+                    </div>
+                    
+                </form>
+            </section>
+            </section>
+        </main>
+
+    <footer>
+        &copy; 2025 ParkID. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Parqueo - ParkID</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/panelcontrol.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon" aria-hidden="true">P</span>
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <button class="user-profile-button" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                <p>Administrador</p>
+            </button>
+
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-grid">
+
+        <section class="welcome-banner">
+            <h2 class="welcome-title">Bienvenido a tu panel de control de ParkID</h2>
+            <p>Gestiona tu sistema de parqueadero de forma eficiente</p>
+        </section>
+
+        <section class="kpi-section">
+            <ul class="kpi-list">
+
+                <li class="kpi-card kpi-usuarios">
+                    <article>
+                        <small>Usuarios</small>
+                        <data value="125">125 <span class="badge green">+12%</span></data>
+                        <figure class="icon-box blue-icon">👥</figure>
+                    </article>
+                </li>
+
+                <li class="kpi-card kpi-vencimientos">
+                    <article>
+                        <small>Vencimientos</small>
+                        <data value="5">5 <span class="badge red">-2</span></data>
+                        <figure class="icon-box orange-icon">📅</figure>
+                    </article>
+                </li>
+
+                <li class="kpi-card kpi-ocupacion">
+                    <article>
+                        <small>Ocupación</small>
+                        <data value="80%">80% <span class="badge green">+5%</span></data>
+                        <figure class="icon-box cyan-icon">🚗</figure>
+                    </article>
+                </li>
+
+                <li class="kpi-card kpi-accesos">
+                    <article>
+                        <small>Accesos</small>
+                        <data value="30">30 <span class="badge green">+8</span></data>
+                        <figure class="icon-box green-icon">➜</figure>
+                    </article>
+                </li>
+
+            </ul>
+        </section>
+
+        <nav class="quick-access">
+            <h3>Accesos rápidos</h3>
+            <ul class="access-list">
+                <li>
+                    <a href="{% url 'App_Pagina/GestionUsuarios.html' %}" class="btn-blue">
+                        <span class="big-icon">⚙️</span>
+                        Gestión de usuarios
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'App_Pagina/Reportes.html' %}" class="btn-purple">
+                        <span class="big-icon">📄</span>
+                        Reportes
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'App_Pagina/ZonaParqueo.html' %}" class="btn-cyan">
+                        <span class="big-icon">🅿️</span>
+                        Zonas de parqueo
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'App_Pagina/Acceso_qr.html' %}" class="btn-green">
+                        <span class="big-icon">🏁</span>
+                        Acceso QR
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <aside class="alerts-panel">
+            <h3>Alertas Importantes</h3>
+            <ul class="alerts-list">
+                <li>
+                    <article class="alert-card warning">
+                        <span class="alert-icon orange-bg">!</span>
+                        <hgroup>
+                            <h4>Vencimientos próximos</h4>
+                            <p>5 membresías vencen esta semana</p>
+                        </hgroup>
+                    </article>
+                </li>
+                <li>
+                    <article class="alert-card danger">
+                        <span class="alert-icon red-bg">⚡</span>
+                        <hgroup>
+                            <h4>Capacidad casi llena</h4>
+                            <p>Solo quedan 20 espacios disponibles</p>
+                        </hgroup>
+                    </article>
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <footer>
+        <small>&copy; 2023 ParkID System v1.0</small>
+    </footer>
+
+    <script>
+        const userButton = document.querySelector('.user-profile-button');
+        const dropdownMenu = document.getElementById('user-dropdown-menu');
+
+        function toggleDropdown() {
+            const isHidden = dropdownMenu.hasAttribute('hidden');
+            if (isHidden) {
+                dropdownMenu.removeAttribute('hidden');
+                userButton.setAttribute('aria-expanded', 'true');
+            } else {
+                dropdownMenu.setAttribute('hidden', '');
+                userButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        userButton.addEventListener('click', toggleDropdown);
+
+        document.addEventListener('click', (event) => {
+            const isClickInside = userButton.contains(event.target) || dropdownMenu.contains(event.target);
+            if (!dropdownMenu.hasAttribute('hidden') && !isClickInside) {
+                dropdownMenu.setAttribute('hidden', '');
+                userButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+
+</body>
+</html>

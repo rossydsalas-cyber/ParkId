@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f3f4f6;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --card: #fff;
+    --border: #e5e7eb;
+
+    --car-color: #151618;
+    --bike-color: #151618;
+    --moto-color: #151618;
+    --ev-color: #151618;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =======================================================
+    HEADER + MENÚ ADMIN
+   ======================================================= */
+
+header.main-header {
+    background-color: #3928f0;
+    color: white;
+    padding: 0.3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    background: white;
+    color: #4338ca;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.user-menu-container {
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.user-profile-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .4rem .6rem;
+    border-radius: 8px;
+    transition: background .2s;
+}
+
+.user-profile-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.avatar-circle {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.user-menu-container:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 200px;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: none;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 10px 16px;
+    color: #374151;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background .15s;
+}
+
+.dropdown-menu a:hover {
+    background: #f3f4f6;
+}
+
+.separator {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px 0;
+}
+
+.logout-link {
+    color: #ef4444 !important;
+}
+.logout-link:hover {
+    background: #fee2e2;
+}
+
+.nav-link {
+    font-weight: 400;
+    color: white !important;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: .4rem .6rem;
+    border-radius: 6px;
+    transition: background .2s;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* =======================================================
+    BOTÓN VOLVER AL INICIO (NUEVO)
+   ======================================================= */
+
+.page-header-section {
+    position: relative;
+    padding-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.back-to-start-link {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    font-size: 0.95rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.3rem 0;
+    transition: color 0.2s;
+}
+
+.back-to-start-link:hover {
+    color: var(--primary-dark);
+}
+
+/* TARJETA */
+section.cancel-modal {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+article.modal-card {
+    width: 640px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+/* HEADER DE TARJETA */
+article.modal-card header {
+    padding: 1.25rem 1.5rem;
+    background: #fafafa;
+}
+
+article.modal-card header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #111827;
+    text-align: center;
+}
+
+article.modal-card header .sub {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* CONTENIDO */
+section.content {
+    padding: 1.25rem 1.5rem;
+}
+
+/* ADVERTENCIA */
+.warning {
+    background: #fff1f2;
+    border-left: 4px solid var(--danger-dark);
+    padding: 0.75rem;
+    border-radius: 6px;
+    color: #b91c1c;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+/* LISTA DE EFECTOS */
+fieldset.effects {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    background: white;
+}
+
+fieldset.effects legend {
+    padding: 0 0.5rem;
+    color: #151618;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.effects-list {
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    color: #4b5563;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* NOTA IMPORTANTE */
+.strong-note {
+    background: #fff1f2;
+    color: #b91c1c;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+/* CHECKBOX */
+.confirm-form {
+    margin-top: 1rem;
+}
+
+.confirm-label {
+    display: flex;
+    gap: 0.75rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* BOTONES */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0 0 0;
+}
+
+.btn {
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn.ghost {
+    background: white;
+    border: 1px solid var(--border);
+    color: #374151;
+}
+
+.btn.danger {
+    background: var(--danger);
+    color: white;
+    border: none;
+}
+
+/* RESPONSIVE */
+@media(max-width: 720px){
+    article.modal-card {
+        width: 100%;
+        margin: 1rem;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* =======================================================
+   ESTILOS ADICIONALES: BOTÓN "Sí, cancelar membresía"
+   (Agregar este bloque al final de cancelar.css)
+   ======================================================= */
+
+:root {
+    /* colores de acción (si no existen aún) */
+    --danger: #f87171;
+    --danger-dark: #ef4444;
+}
+
+/* Mejora visual del botón 'danger' para que sea relleno, redondeado y con hover */
+.btn.danger {
+    background: var(--danger);
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.15rem;
+    border-radius: 10px;
+    min-width: 180px;               /* lo hace visible y ancho similar a la captura */
+    box-shadow: 0 6px 18px rgba(216, 82, 82, 0.08);
+    transition: background .15s ease, transform .08s ease, box-shadow .15s ease;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Hover / foco */
+.btn.danger:hover,
+.btn.danger:focus {
+    background: var(--danger-dark);
+    box-shadow: 0 8px 24px rgba(216, 82, 82, 0.12);
+    outline: none;
+}
+
+/* Pequeña animación al presionar */
+.btn.danger:active {
+    transform: translateY(1px);
+}
+
+/* Compatibilidad con layout móvil: si ya tienes regla .btn { width:100% } en mobile,
+   mantenemos ese comportamiento pero evitamos que el min-width rompa el diseño */
+@media (max-width: 720px) {
+    .btn.danger {
+        min-width: 0;
+        width: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

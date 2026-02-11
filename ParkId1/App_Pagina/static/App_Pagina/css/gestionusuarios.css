@@ -1,0 +1,537 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f3f4f6;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --card: #fff;
+    --border: #e5e7eb;
+
+    --car-color: #151618;
+    --bike-color: #151618;
+    --moto-color: #151618;
+    --ev-color: #151618;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 1100px;  /* CORREGIDO: antes 100px */
+    margin: 0 auto;
+}
+
+/* =======================================================
+    HEADER + MENÚ ADMIN
+   ======================================================= */
+
+header.main-header {
+    background-color: #3928f0;
+    color: white;
+    padding: 0.3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    background: white;
+    color: #4338ca;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.user-menu-container {
+    position: relative;
+}
+
+.user-profile-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .4rem .6rem;
+    border-radius: 8px;
+    transition: background .2s;
+}
+
+.user-profile-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.avatar-circle {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.user-menu-container:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 200px;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: none;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 10px 16px;
+    color: #374151;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background .15s;
+}
+
+.dropdown-menu a:hover {
+    background: #f3f4f6;
+}
+
+.separator {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px 0;
+}
+
+.logout-link {
+    color: #ef4444 !important;
+}
+.logout-link:hover {
+    background: #fee2e2;
+}
+
+/* =======================================================
+    ESTILOS ESPECÍFICOS: GESTIÓN DE USUARIOS
+   ======================================================= */
+
+.user-management-main {
+    padding: 3rem 1.5rem; 
+    width: 100%; 
+    max-width: 1160px; /* Un poco más amplio para la tabla */
+    margin: 0 auto;
+}
+
+/* --- Encabezado de la Página --- */
+
+.page-header-section {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 2rem;
+}
+
+.back-to-start-link {
+    position: absolute;
+    top: -2.5rem; /* Ajustado para estar un poco arriba del título */
+    left: 20px;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.page-header-section h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1.6rem;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Contenedor Principal (Tarjeta de Lista) --- */
+
+.user-list-card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+}
+
+/* --- Encabezado de la Tarjeta (Título y Botón) --- */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #3181f1;
+}
+
+.add-user-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.add-user-button:hover {
+    background: var(--primary-dark);
+}
+
+/* --- Barra de Búsqueda --- */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.search-icon {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-right: 0.75rem;
+    /* Ocultar el label visualmente si el icono es suficiente */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search-input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+/* --- Tabla de Usuarios --- */
+
+.users-table-container {
+    overflow-x: auto; /* Permite scroll horizontal en pantallas pequeñas */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #F9FAFB;
+}
+
+th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6B7280;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+}
+
+tbody tr {
+    border-bottom: 1px solid #F3F4F6;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+td {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+/* Estilo específico para el campo Documento, Email y Vencimiento */
+td:nth-child(3), td:nth-child(2), .date-expires {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* --- Insignias de Estado --- */
+
+.status-badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px; /* Totalmente redondo */
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+.status-active {
+    background-color: #D1FAE5; /* Verde claro */
+    color: #059669; /* Verde oscuro */
+}
+
+.status-expired {
+    background-color: #FEE2E2; /* Rojo claro */
+    color: #EF4444; /* Rojo oscuro */
+}
+
+.status-inactive {
+    background-color: #E5E7EB; /* Gris claro */
+    color: #6B7280; /* Gris oscuro */
+}
+
+
+/* --- Botones de Acción de la Tabla --- */
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.icon-btn:hover {
+    background: var(--bg);
+    border-color: var(--primary);
+}
+
+.delete-btn {
+    color: #EF4444;
+}
+
+.delete-btn:hover {
+    background: #FEE2E2;
+}
+
+/* --- Pie de la Tarjeta (Conteo de usuarios) --- */
+
+.user-list-card footer {
+    border-top: 1px solid #F3F4F6;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+}
+
+.user-list-card footer p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+/*
+  ESTILOS PARA EL MODAL DE AGREGAR USUARIO (SOLO HTML/CSS :target)
+*/
+
+/* 1. Contenedor principal que simula el fondo (backdrop) */
+.modal-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* <<-- ESTO ES CLAVE: Debe ser 100% de la altura de la ventana */
+    background-color: rgba(0, 0, 0, 0.5); 
+    backdrop-filter: blur(2px); 
+    z-index: 1000; 
+    
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    
+    /* Centrado del contenido (Flex) */
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    
+    /* AÑADE ESTAS DOS PROPIEDADES: */
+    overflow-y: auto; /* Permite scroll vertical dentro del fondo */
+    padding: 20px 0;  /* Añade un poco de padding vertical para que el modal no toque los bordes */
+}   
+
+/* 2. El truco: Mostrar el modal cuando el ID está en la URL */
+.modal-wrapper:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 3. Estilo del contenido del modal (lo que era el <dialog>) */
+.modal-content { 
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    width: 90%; 
+    max-width: 450px; 
+    
+    /* AÑADE ESTAS DOS PROPIEDADES CLAVE: */
+    max-height: 90vh; /* Máximo 90% de la altura de la ventana de visualización */
+    overflow-y: auto; /* Permite scroll solo en el contenido si es demasiado alto */
+
+    background-color: var(--card);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    position: relative; 
+    
+    transform: scale(0.9);
+    transition: transform 0.3s ease-out;
+}
+
+/* Aplicar la transformación cuando está visible */
+.modal-wrapper:target .modal-content {
+    transform: scale(1);
+}
+
+/* 4. Estilos de Tipografía y Subtítulo */
+.modal-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* 5. Estilos del Formulario y Campos */
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.modal-content label {
+    font-size: 0.9em;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: -10px; 
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="date"],
+.modal-content select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0; 
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: #f3f4f6; 
+    font-size: 1em;
+    color: var(--text);
+    font-weight: 400; 
+}
+
+.modal-content input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* 6. Botón de Acción Principal */
+.modal-actions {
+    margin-top: 25px;
+    text-align: center; 
+}
+
+.modal-actions button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #6a5acd, #4f46e5); 
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.modal-actions button[type="submit"]:hover {
+    background: linear-gradient(to right, #483d8b, #4338ca);
+}
+
+/* 7. Botón de Cierre Superior ('x') */
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: #aaa;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    text-decoration: none; /* Quitamos el subrayado del <a> */
+}
+
+.close-button:hover {
+    color: var(--text);
+}

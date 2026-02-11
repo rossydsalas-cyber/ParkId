@@ -1,0 +1,348 @@
+:root {
+  --bg1: #eef2ff;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --blue1: #4f46e5;
+  --accent: linear-gradient(90deg, var(--blue1), #7c5cff);
+  --input-bg: #f3f4f6;
+  --border: #e6e9f2;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f8ff 0%, #eef3ff 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+/* Layout principal */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 48px 16px;
+}
+
+/* Marca */
+.brand-area {
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* LOGO AJUSTADO (MISMO TIPO Y COLOR QUE EL ANTERIOR) */
+.brand-badge {
+  width: 50px;
+  height: 50px;
+  display: inline-grid;
+  place-items: center;
+  background-color: #4a54ff;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: bold;
+  border-radius: 12px;
+  font-size: 24px;
+  margin: 0 auto 12px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.1px;
+  color: #0f172a;
+}
+
+.brand-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.card-header h2 {
+  text-align: center;
+  margin: 6px 0 4px;
+  font-size: 18px;
+}
+
+.hint {
+  text-align: center;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Form y campos */
+form { display: block; }
+
+.field-row {
+  margin-bottom: 14px;
+  border: 0;
+  padding: 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+/* Input wrap */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--input-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+}
+
+.input-wrap:focus-within {
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.06);
+  border-color: rgba(79, 70, 229, 0.12);
+}
+
+/* Inputs */
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+/* Select */
+.input-wrap select {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #0f172a;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.input-wrap.select-wrap {
+  position: relative;
+  padding-right: 40px;
+}
+
+.input-wrap.select-wrap::after {
+  content: "▼";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Iconos */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  opacity: 0.9;
+}
+
+/* Row entre elementos */
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Link derecho */
+.right-link {
+  font-size: 13px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.right-link:hover {
+  text-decoration: underline;
+}
+
+/* Captcha / checkbox */
+.captcha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+}
+
+.captcha-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.captcha-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 40px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue1);
+}
+
+.checkbox-label {
+  margin: 0;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+/* Error */
+.error-message {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  padding-left: 4px;
+}
+
+#mensaje-error {
+  display: none;
+}
+
+#mensaje-error:target {
+  display: block;
+}
+
+/* Botones */
+.btn-primary {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.18);
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Footer */
+.card-footer.small {
+  text-align: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-footer.small a {
+  color: var(--blue1);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Credenciales de prueba */
+.credentials {
+  margin-top: 18px;
+  background: #f1f7ff;
+  border: 1px solid #e6f0ff;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.cred-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cred-line {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Botón icono */
+.icon-btn {
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+    max-width: 92%;
+  }
+
+  .brand-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    border-radius: 10px;
+    background-color: #4a54ff; /* corregido ; */
+  }
+}

@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Parqueo - ParkID</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/acceso_qr.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon" aria-hidden="true">P</span>
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <button class="user-profile-button" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                <p>Administrador</p>
+            </button>
+
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/PanelControl.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="content-area">
+        
+        <a href="{% url 'App_Pagina/PanelControl.html' %}" class="back-link">← Volver al inicio</a>
+        <section class="page-intro">
+            <h2>Acceso QR</h2>
+            <p>Sistema de acceso mediante códigos QR</p>
+        </section>
+
+        <section class="qr-cards-wrapper">
+
+            <section class="qr-functionalities">
+
+                <article class="scanner-card">
+                    <h3><span role="img" aria-label="Cámara">📷</span> Escanear Código QR</h3>
+                    
+                    <figure class="scanner-area">
+                        <p class="scanner-instruction">Coloca el código QR del usuario frente a la cámara</p>
+                    </figure>
+                    
+                    <button class="primary-button">Iniciar Escaneo</button>
+                </article>
+
+                <article class="code-generator-card">
+                    <h3>Código QR de Acceso</h3>
+                    
+                    <figure class="qr-code-display">
+                        <p class="qr-code-text">Código: PARKID-KLD9YWGF</p>
+                    </figure>
+                    
+                    <button class="secondary-button"><span role="img" aria-label="Descargar">⬇️</span> Descargar QR</button>
+                </article>
+                
+            </section>
+
+        </section> <section class="kpi-section">
+            <ul class="kpi-list">
+                
+                <li class="kpi-item success">
+                    <span class="kpi-icon">✅</span>
+                    <figure>
+                        <figcaption>Accesos Exitosos</figcaption>
+                        <data value="3">3</data>
+                    </figure>
+                </li>
+                
+                <li class="kpi-item danger">
+                    <span class="kpi-icon">❌</span>
+                    <figure>
+                        <figcaption>Accesos Denegados</figcaption>
+                        <data value="1">1</data>
+                    </figure>
+                </li>
+                
+                <li class="kpi-item info">
+                    <span class="kpi-icon">🕒</span>
+                    <figure>
+                        <figcaption>Accesos Hoy</figcaption>
+                        <data value="30">30</data>
+                    </figure>
+                </li>
+                
+            </ul>
+        </section>
+
+        <section class="access-log">
+            <h2>Registro de Accesos</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Placa</th>
+                        <th>Hora</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Juan Pérez</td>
+                        <td>ABC123</td>
+                        <td>10:30 AM</td>
+                        <td><mark class="badge success">Entrada</mark></td>
+                        <td><span class="status-icon success">✅</span></td>
+                    </tr>
+                    <tr>
+                        <td>María García</td>
+                        <td>DEF456</td>
+                        <td>10:25 AM</td>
+                        <td><mark class="badge success">Entrada</mark></td>
+                        <td><span class="status-icon success">✅</span></td>
+                    </tr>
+                    <tr>
+                        <td>Carlos López</td>
+                        <td>GHI789</td>
+                        <td>10:15 AM</td>
+                        <td><mark class="badge info">Salida</mark></td>
+                        <td><span class="status-icon success">✅</span></td>
+                    </tr>
+                    <tr>
+                        <td>Usuario Desconocido</td>
+                        <td>XXX000</td>
+                        <td>10:10 AM</td>
+                        <td><mark class="badge success">Entrada</mark></td>
+                        <td><span class="status-icon danger">❌</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+    </main>
+    
+    <footer>
+        <p>ParkID - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

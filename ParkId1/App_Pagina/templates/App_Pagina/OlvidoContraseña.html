@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Login/Signup</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/olvidocontraseña.css' %}">
+    </head>
+<body>
+
+    <header class="app-header"> <span class="logo">P</span> <h1>ParkID</h1>
+        <h2>Recuperación de contraseña.</h2>
+    </header>
+
+    <main class="form-card">
+        <section>
+            <h3>Recupera tu cpntraseña</h3>
+            <p class="info-text">Te enviaremos un link de acceso y verificación.</p>
+
+            <form action="#mensaje-error-activar" method="get">
+                <div class="input-group">
+                    <span class="input-icon">✉️</span> 
+                    <input type="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <button type="submit">Siguiente</button>
+            </form>
+
+            <a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="volver-link">&#8592;Volver.</a>
+        </section>
+        <a href="#" id="mensaje-error-activar">
+            
+            <div id="mensaje-error">
+                <span>&#9888;</span> 
+                <strong>¡Error de validación!</strong>
+                <p>Por favor, ingrese una dirección de correo válida.</p>
+            </div>
+        </a>
+        </main>
+
+    <footer>
+        &copy; 2025 Mi Aplicación. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>

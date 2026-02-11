@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Historial de Pagos</title>
+    
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/HistorialPago.css' %}"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .icon-arrow-left::before { content: '←'; font-size: 1.2rem; margin-right: 8px; }
+        .icon-download::before { content: '⬇️'; margin-right: 5px; }
+        .icon-filter::before { content: '📅'; margin-right: 5px; }
+    </style>
+
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="page-content">
+
+        <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="back-link icon-arrow-left">Volver al inicio</a>
+        
+        <header class="page-header-full">
+            
+            <hgroup class="page-title-group">
+                <h1 class="main-title">Consulta de información</h1>
+                <p class="subtitle">Historial de pagos</p>
+            </hgroup>
+        </header>
+
+        <section class="info-card">
+            
+            <header class="table-header">
+                <h2>Historial de pagos</h2>
+                
+                <section class="filter-dropdown-container" tabindex="0"> 
+                    
+                    <button class="filter-button icon-filter">
+                        Filtrar por fecha
+                    </button>
+
+                    <header class="date-picker">
+                        
+                        <section class="calendar-header">
+                            <button class="nav-arrow left"><</button>
+                            <span class="month-year">diciembre 2025</span>
+                            <button class="nav-arrow right">></button>
+                        </section>
+
+                        <section class="weekdays">
+                            <span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span>
+                        </section>
+
+                        <section class="calendar-days">
+                            <span class="day current-month">1</span><span class="day current-month">2</span><span class="day current-month">3</span><span class="day current-month">4</span><span class="day current-month">5</span><span class="day current-month">6</span><span class="day current-month">7</span>
+                            <span class="day current-month">8</span><span class="day current-month">9</span><span class="day current-month selected">10</span><span class="day current-month">11</span><span class="day current-month">12</span><span class="day current-month">13</span><span class="day current-month">14</span>
+                            <span class="day current-month">15</span><span class="day current-month">16</span><span class="day current-month">17</span><span class="day current-month">18</span><span class="day current-month">19</span><span class="day current-month">20</span><span class="day current-month">21</span>
+                            <span class="day current-month">22</span><span class="day current-month">23</span><span class="day current-month">24</span><span class="day current-month">25</span><span class="day current-month">26</span><span class="day current-month">27</span><span class="day current-month">28</span>
+                            <span class="day current-month">29</span><span class="day current-month">30</span><span class="day current-month">31</span><span class="day next-month">1</span><span class="day next-month">2</span><span class="day next-month">3</span><span class="day next-month">4</span>
+                        </section>
+                    </header>
+                    </section>
+                
+            </header>
+
+            <table class="payment-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Plan</th>
+                        <th class="align-right">Valor</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01/10/2025</td>
+                        <td>10:30 AM</td>
+                        <td>Por Días</td>
+                        <td class="align-right">$120.000</td>
+                        <td><span class="status processed">Procesado</span></td>
+                        <td><a href="#" class="action-link icon-download">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>01/09/2025</td>
+                        <td>10:30 AM</td>
+                        <td>Mensual</td>
+                        <td class="align-right">$140.000</td>
+                        <td><span class="status processed">Procesado</span></td>
+                        <td><a href="#" class="action-link icon-download">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>01/08/2025</td>
+                        <td>10:30 AM</td>
+                        <td>Mensual</td>
+                        <td class="align-right">$140.000</td>
+                        <td><span class="status processed">Procesado</span></td>
+                        <td><a href="#" class="action-link icon-download">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>01/07/2025</td>
+                        <td>10:30 AM</td>
+                        <td>Mensual</td>
+                        <td class="align-right">$140.000</td>
+                        <td><span class="status paid">Pagado</span></td>
+                        <td><a href="#" class="action-link icon-download">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>01/06/2025</td>
+                        <td>10:30 AM</td>
+                        <td>Trimestral</td>
+                        <td class="align-right">$378.000</td>
+                        <td><span class="status paid">Pagado</span></td>
+                        <td><a href="#" class="action-link icon-download">Descargar</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+</body>
+</html>

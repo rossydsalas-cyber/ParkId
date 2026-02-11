@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f3f4f6;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --card: #fff;
+    --border: #e5e7eb;
+
+    --car-color: #151618;
+    --bike-color: #151618;
+    --moto-color: #151618;
+    --ev-color: #151618;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 1100px;  /* CORREGIDO: antes 100px */
+    margin: 0 auto;
+}
+
+/* =======================================================
+    HEADER + MENÚ ADMIN
+   ======================================================= */
+
+header.main-header {
+    background-color: #3928f0;
+    color: white;
+    padding: 0.3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    background: white;
+    color: #4338ca;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.user-menu-container {
+    position: relative;
+}
+
+.user-profile-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .4rem .6rem;
+    border-radius: 8px;
+    transition: background .2s;
+}
+
+.user-profile-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.avatar-circle {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.user-menu-container:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 200px;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: none;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 10px 16px;
+    color: #374151;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background .15s;
+}
+
+.dropdown-menu a:hover {
+    background: #f3f4f6;
+}
+
+.separator {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px 0;
+}
+
+.logout-link {
+    color: #ef4444 !important;
+}
+.logout-link:hover {
+    background: #fee2e2;
+}
+
+/* =======================================================
+    CONTENIDO PRINCIPAL
+   ======================================================= */
+
+.dashboard-grid {
+    width: 100%;
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    flex: 1;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #3b82f6;
+    font-size: .9rem;
+}
+
+.page-header-info {
+    margin: 1rem 0;
+}
+
+.page-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-top: .25rem;
+    font-size: 0.9rem;
+}
+
+/* =======================================================
+    RESUMEN GENERAL
+   ======================================================= */
+
+.general-summary-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+    text-align: center;
+}
+
+.summary-item h3 {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500
+}
+
+.summary-item p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-top: .5rem;
+}
+
+/* =======================================================
+    DISTRIBUCIÓN — TARJETAS
+   ======================================================= */
+
+.data-container {
+    display: grid;
+    grid-template-columns: 65% 35%;
+    gap: 1.5rem;
+}
+
+.distribution-section h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.cards-grid {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.occupancy-card {
+    background: var(--card);
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+    max-width: 800px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.icon-circle {
+    font-size: 1.4rem;
+}
+
+.occupancy-card h4 {
+    margin-top: .4rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: .5rem 0;
+    font-size: 0.8rem;
+}
+
+meter.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    border-radius: 8px;
+}
+
+.card-car meter::-webkit-meter-optimum-value { background: var(--car-color); }
+.card-bike meter::-webkit-meter-optimum-value { background: var(--bike-color); }
+.card-moto meter::-webkit-meter-optimum-value { background: var(--moto-color); }
+.card-ev meter::-webkit-meter-optimum-value { background: var(--ev-color); }
+
+/* Estado tiempo real */
+.real-time-status {
+    font-size: .9rem;
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* =======================================================
+    SECCIÓN DEL GRÁFICO — SOLO IMAGEN
+   ======================================================= */
+
+.chart-section h3 {
+    margin-bottom: 1rem;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.pie-chart-container {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+    text-align: center;
+}
+
+.grafico-img {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* =======================================================
+    FOOTER
+   ======================================================= */
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* =======================================================
+    RESPONSIVE
+   ======================================================= */
+
+@media (max-width: 900px) {
+    .data-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .page-title {
+        font-size: 1.3rem;
+    }
+}

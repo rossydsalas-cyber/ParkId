@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Panel de Control (Usuario)</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/membresiapersonalizada.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+    </header> 
+    <main>
+        <section class="back-link">
+            <a href="{% url 'App_Pagina/IniciarSesion.html' %}">← Volver al inicio</a>
+        </section>
+
+        <section class="page-title">
+            <h2>Membresías personalizadas</h2>
+            <p>Crea tu plan a medida</p>
+        </section>
+
+        <section class="card">
+
+            <h3>Configurar membresía</h3>
+
+            <!-- Selección de cantidad de días -->
+            <section class="days-container">
+                <h4>Selecciona la cantidad de días por semana</h4>
+                <div class="form-group">
+                    <select id="cantidad-dias" name="cantidad_dias">
+                        <option value="0" selected disabled>-- Elige una opción --</option>
+                        <option value="1">1 día</option>
+                        <option value="2">2 días</option>
+                        <option value="3">3 días</option>
+                        <option value="4">4 días</option>
+                        <option value="5">5 días</option>
+                        <option value="6">6 días</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Selección de días -->
+            <section class="days-container">
+                <h4>Selecciona los días (puedes elegir varios)</h4>
+
+                <form class="days-grid">
+
+                    <label><input type="checkbox"> 📅 Lunes</label>
+                    <label><input type="checkbox"> 📅 Martes</label>
+                    <label><input type="checkbox"> 📅 Miércoles</label>
+                    <label><input type="checkbox"> 📅 Jueves</label>
+                    <label><input type="checkbox"> 📅 Viernes</label>
+                    <label><input type="checkbox"> 📅 Sábado</label>
+                    <label><input type="checkbox"> 📅 Domingo</label>
+
+                </form>
+            </section>
+
+            <!-- Tipo de vehículo -->
+            <section class="vehicle-container">
+                <h4>Tipo de vehículo</h4>
+
+                <form class="vehicle-grid">
+
+                    <label><input type="radio" name="tipo_vehiculo" value="auto"> 🚗 Carros</label>
+                    <label><input type="radio" name="tipo_vehiculo" value="moto"> 🏍️ Motos</label>
+                    <label><input type="radio" name="tipo_vehiculo" value="bici"> 🚲 Bicicletas</label>
+                    <label><input type="radio" name="tipo_vehiculo" value="scooter"> 🛴 Scooter</label>
+                    <label><input type="radio" name="tipo_vehiculo" value="motoe"> 🛵 Moto Eléctrica</label>
+
+                </form>
+            </section>
+
+            <!-- Total -->
+            <section class="total-box">
+                <p>Total a pagar:</p>
+                <strong id="total-price">$0</strong>
+                <small id="total-description">* Selecciona tus opciones para ver el precio</small>
+            </section>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Tabla de precios ---
+            const precios = {
+                auto: { 1: 52000, 2: 104000, 3: 156000, 4: 208000, 5: 260000, 6: 312000 },
+                moto: { 1: 26000, 2: 52000, 3: 78000, 4: 104000, 5: 130000, 6: 156000 },
+                motoe: { 1: 22000, 2: 44000, 3: 66000, 4: 88000, 5: 110000, 6: 132000 },
+                bici: { 1: 10000, 2: 20000, 3: 30000, 4: 40000, 5: 50000, 6: 52000 },
+                scooter: { 1: 13000, 2: 26000, 3: 39000, 4: 52000, 5: 65000, 6: 78000 }
+            };
+
+            // --- Elementos del DOM ---
+            const selectDias = document.getElementById('cantidad-dias');
+            const vehicleRadios = document.querySelectorAll('input[name="tipo_vehiculo"]');
+            const totalPriceEl = document.getElementById('total-price');
+            const totalDescriptionEl = document.getElementById('total-description');
+            const payButton = document.querySelector('.pay-btn');
+
+            // --- Función para calcular y actualizar el total ---
+            function actualizarTotal() {
+                const dias = parseInt(selectDias.value, 10);
+                const vehiculoSeleccionado = document.querySelector('input[name="tipo_vehiculo"]:checked');
+                
+                if (!dias || !vehiculoSeleccionado) {
+                    totalPriceEl.textContent = '$0';
+                    totalDescriptionEl.textContent = '* Selecciona tus opciones para ver el precio';
+                    payButton.classList.add('disabled');
+                    return;
+                }
+
+                const tipoVehiculo = vehiculoSeleccionado.value;
+                const precio = precios[tipoVehiculo]?.[dias] || 0;
+
+                // Formatear el precio a moneda colombiana (sin decimales)
+                const formattedPrice = new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(precio);
+
+                // Actualizar la interfaz
+                totalPriceEl.textContent = formattedPrice;
+                totalDescriptionEl.textContent = `* Precio calculado: ${dias} día(s) para ${tipoVehiculo}`;
+                
+                // Habilitar o deshabilitar el botón de pago
+                if (precio > 0) {
+                    payButton.classList.remove('disabled');
+                } else {
+                    payButton.classList.add('disabled');
+                }
+            }
+
+            // --- Añadir Event Listeners ---
+            selectDias.addEventListener('change', actualizarTotal);
+            vehicleRadios.forEach(radio => {
+                radio.addEventListener('change', actualizarTotal);
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Parqueo - ParkID</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/reportes.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon" aria-hidden="true">P</span>
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <button class="user-profile-button" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                <p>Administrador</p>
+            </button>
+
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/PanelControl.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+            <nav class="breadcrumb">
+                <a href="{% url 'App_Pagina/PanelControl.html' %}" class="back-link">&larr; Volver al inicio</a>
+            </nav>
+
+        <section class="page-header">
+            <h2>Reportes</h2>
+            <p>Análisis y estadísticas del sistema de parqueadero</p>
+        </section>
+
+        <section class="stats-container">
+            <article class="stat-card blue">
+                <h3>Ocupación actual</h3>
+                <p class="stat-value">75%</p>
+            </article>
+            <article class="stat-card orange">
+                <h3>Membresías a vencer</h3>
+                <p class="stat-value">12</p>
+            </article>
+            <article class="stat-card purple">
+                <h3>Accesos registrados</h3>
+                <p class="stat-value">50</p>
+            </article>
+        </section>
+
+        <section class="charts-container">
+            <article class="chart-card">
+                <h3 style="margin-top: -60px; margin-left: -60px;">Ocupación por tipo de vehículo</h3>
+                <figure class="chart-wrapper">
+                    <svg viewBox="0 0 500 350" class="bar-chart">
+                        <line x1="80" y1="50" x2="80" y2="250" class="axis-line"/>
+                        <line x1="80" y1="250" x2="450" y2="250" class="axis-line"/>
+                        
+                        <line x1="80" y1="50" x2="450" y2="50" class="grid-line"/>
+                        <line x1="80" y1="100" x2="450" y2="100" class="grid-line"/>
+                        <line x1="80" y1="150" x2="450" y2="150" class="grid-line"/>
+                        <line x1="80" y1="200" x2="450" y2="200" class="grid-line"/>
+                        
+                        <text x="60" y="55" class="axis-label">60</text>
+                        <text x="60" y="105" class="axis-label">45</text>
+                        <text x="60" y="155" class="axis-label">30</text>
+                        <text x="60" y="205" class="axis-label">15</text>
+                        <text x="65" y="255" class="axis-label">0</text>
+                        
+                        <rect x="100" y="100" width="35" height="150" class="bar-occupied"/>
+                        <rect x="140" y="200" width="35" height="50" class="bar-available"/>
+                        <text x="137" y="275" class="x-label">Carros</text>
+                        
+                        <rect x="205" y="150" width="35" height="100" class="bar-occupied"/>
+                        <rect x="245" y="183" width="35" height="67" class="bar-available"/>
+                        <text x="205" y="275" class="x-label">Motos</text>
+                        
+                        <rect x="310" y="210" width="35" height="40" class="bar-occupied"/>
+                        <rect x="350" y="190" width="35" height="60" class="bar-available"/>
+                        <text x="295" y="275" class="x-label">Bicicletas</text>
+                        
+                        <rect x="415" y="223" width="35" height="27" class="bar-occupied"/>
+                        <rect x="455" y="210" width="35" height="40" class="bar-available"/>
+                        <text x="395" y="275" class="x-label">Eléctricos</text>
+                        
+                        <rect x="150" y="310" width="15" height="15" class="bar-available"/>
+                        <text x="170" y="321" class="legend-text">Disponibles</text>
+                        
+                        <rect x="280" y="310" width="15" height="15" class="bar-occupied"/>
+                        <text x="300" y="321" class="legend-text">Ocupados</text>
+                    </svg>
+                </figure>
+            </article>
+
+            <article class="chart-card">
+                <h3 style="margin-top: -60px; margin-left: -60px;">Accesos de la semana</h3>
+                <figure class="chart-wrapper">
+                    <svg viewBox="0 0 500 350" class="line-chart">
+                        <line x1="80" y1="50" x2="80" y2="250" class="axis-line"/>
+                        <line x1="80" y1="250" x2="450" y2="250" class="axis-line"/>
+                        
+                        <line x1="80" y1="50" x2="450" y2="50" class="grid-line"/>
+                        <line x1="80" y1="100" x2="450" y2="100" class="grid-line"/>
+                        <line x1="80" y1="150" x2="450" y2="150" class="grid-line"/>
+                        <line x1="80" y1="200" x2="450" y2="200" class="grid-line"/>
+                        
+                        <text x="60" y="55" class="axis-label">80</text>
+                        <text x="60" y="105" class="axis-label">60</text>
+                        <text x="60" y="155" class="axis-label">40</text>
+                        <text x="60" y="205" class="axis-label">20</text>
+                        <text x="65" y="255" class="axis-label">0</text>
+                        
+                        <polyline points="
+                            100,156 
+                            155,135 
+                            210,140 
+                            265,103 
+                            320,119 
+                            375,178 
+                            430,215
+                        " class="line-path"/>
+                        
+                        <circle cx="100" cy="156" r="5" class="line-point"/>
+                        <circle cx="155" cy="135" r="5" class="line-point"/>
+                        <circle cx="210" cy="140" r="5" class="line-point"/>
+                        <circle cx="265" cy="103" r="5" class="line-point"/>
+                        <circle cx="320" cy="119" r="5" class="line-point"/>
+                        <circle cx="375" cy="178" r="5" class="line-point"/>
+                        <circle cx="430" cy="215" r="5" class="line-point"/>
+                        
+                        <text x="92" y="275" class="x-label">Lun</text>
+                        <text x="147" y="275" class="x-label">Mar</text>
+                        <text x="202" y="275" class="x-label">Mié</text>
+                        <text x="257" y="275" class="x-label">Jue</text>
+                        <text x="312" y="275" class="x-label">Vie</text>
+                        <text x="367" y="275" class="x-label">Sáb</text>
+                        <text x="420" y="275" class="x-label">Dom</text>
+                        
+                        <circle cx="210" cy="315" r="5" class="line-point"/>
+                        <text x="220" y="321" class="legend-text">Accesos</text>
+                    </svg>
+                </figure>
+            </article>
+        </section>
+
+        <section class="charts-container">
+            
+            <article class="chart-card image-placeholder">
+                <h3 >Distribución de Ocupación</h3>
+                    <div class="image-content-wrapper">
+                        <img src="{% static 'App_Pagina/image/Reporte_Torta.png' %}" alt="Gráfico de torta sobre la distribución de reportes" class="parking-lot-image">
+                    </div>
+            </article>
+
+            <article class="chart-card">
+                <h3 style="margin-top: -60px; margin-left: -60px;">Acciones rápidas</h3>
+                <section class="actions-grid">
+                    <button class="action-btn blue">
+                        <span>📥</span> Descargar reporte mensual
+                    </button>
+                    <button class="action-btn green">
+                        <span>📊</span> Exportar datos a Excel
+                    </button>
+                    <button class="action-btn pink">
+                        <span>📈</span> Ver estadísticas avanzadas
+                    </button>
+                    <button class="action-btn orange">
+                        <span>📅</span> Programar reporte automático
+                    </button>
+                </section>
+            </article>
+        </section>
+
+        <section class="config-section">
+            <h3>Configurar reportes automáticos</h3>
+            <form>
+                <section class="form-grid">
+                    <article class="form-group">
+                        <label for="report-type">Tipo de reporte</label>
+                        <select id="report-type">
+                            <option>Seleccionar</option>
+                            <option>Ocupación diaria</option>
+                            <option>Ingresos mensuales</option>
+                            <option>Estado de membresías</option>
+                        </select>
+                    </article>
+                    <article class="form-group">
+                        <label for="schedule">Programación</label>
+                        <select id="schedule">
+                            <option>Seleccionar</option>
+                            <option>Diario</option>
+                            <option>Semanal</option>
+                            <option>Mensual</option>
+                        </select>
+                    </article>
+                    <article class="form-group">
+                        <label for="frequency">Periodicidad</label>
+                        <select id="frequency">
+                            <option>Seleccionar</option>
+                            <option>Cada día</option>
+                            <option>Cada semana</option>
+                            <option>Cada mes</option>
+                        </select>
+                    </article>
+                </section>
+                <section class="radio-group">
+                    <article class="radio-option">
+                        <input type="radio" id="diario" name="period" checked>
+                        <label for="diario">Diario</label>
+                    </article>
+                    <article class="radio-option">
+                        <input type="radio" id="semanal" name="period">
+                        <label for="semanal">Semanal</label>
+                    </article>
+                </section>
+                <button type="submit" class="submit-btn">Generar programación</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h3>Reportes generados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Archivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>02/08/2025</td>
+                        <td>Ocupación actual</td>
+                        <td class="table-actions">
+                            <button class="icon-btn view" title="Ver">👁</button>
+                            <button class="icon-btn edit" title="Editar">✏️</button>
+                            <button class="icon-btn delete" title="Eliminar">🗑️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>03/08/2025</td>
+                        <td>Membresías próximas a vencer</td>
+                        <td class="table-actions">
+                            <button class="icon-btn view" title="Ver">👁</button>
+                            <button class="icon-btn edit" title="Editar">✏️</button>
+                            <button class="icon-btn delete" title="Eliminar">🗑️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>04/08/2025</td>
+                        <td>Accesos diarios</td>
+                        <td class="table-actions">
+                            <button class="icon-btn view" title="Ver">👁</button>
+                            <button class="icon-btn edit" title="Editar">✏️</button>
+                            <button class="icon-btn delete" title="Eliminar">🗑️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

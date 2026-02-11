@@ -1,0 +1,429 @@
+/* =======================================================
+   VARIABLES DE DISEÑO Y COLOR
+   ======================================================= */
+:root {
+    --bg: #f3f4f6;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --card: #fff;
+    --primary-lightest: #f1f0ff;
+    --border: #e5e7eb;
+
+    /* Variables de Color Usadas en el Panel */
+    --color-primary: #3928f0;   
+    --color-secondary: #4f46e5; 
+    --color-bg-base: #f4f7f6;  
+    --color-bg-card: var(--card); 
+    --color-text-dark: var(--text);
+    --color-text-mid: var(--muted);
+    --color-text-light: white;
+    
+    /* Colores de estado (KPI y Tabla) */
+    --color-kpi-success: #4caf50;   
+    --color-kpi-danger: #f44336;     
+    --color-kpi-info: #3f51b5;       
+
+    /* Sombras y bordes */
+    --radius-base: 0.75rem;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05); 
+    
+    --car-color: #151618;
+    --bike-color: #151618;
+    --moto-color: #151618;
+    --ev-color: #151618;
+}
+
+/* --- RESET Y BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* =======================================================
+   1. HEADER + MENÚ ADMIN
+   ======================================================= */
+
+header.main-header {
+    background-color: #3928f0;
+    color: white;
+    padding: 0.3rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    background: white;
+    color: #4338ca;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.user-menu-container {
+    position: relative;
+}
+
+.user-profile-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    padding: .4rem .6rem;
+    border-radius: 8px;
+    transition: background .2s;
+}
+
+.user-profile-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.avatar-circle {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+/* Estilos de menú desplegable */
+.dropdown-menu { display: none; }
+.user-menu-container:focus-within .dropdown-menu { display: block; }
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 200px;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 10px 16px;
+    color: #374151;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background .15s;
+}
+.dropdown-menu a:hover { background: #f3f4f6; }
+.separator { height: 1px; background: #e5e7eb; margin: 5px 0; }
+.logout-link { color: #ef4444 !important; }
+.logout-link:hover { background: #fee2e2; }
+
+/* =======================================================
+   2. CONTENIDO PRINCIPAL Y TÍTULOS
+   ======================================================= */
+
+main.content-area {
+    max-width: 1180px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 🔵 AJUSTE DE VOLVER AL INICIO */
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-secondary);
+    font-size: 0.85rem;     /* ⬅️ tamaño más pequeño */
+    font-weight: 500;
+    margin-bottom: 0.8rem;  /* ⬅️ separa más del título */
+}
+
+/* 🔵 AJUSTE DE ACCESO QR */
+.titulo-qr {
+    font-size: 20px;   /* ⬅️ CAMBIA tamaño aquí */
+    font-weight: 600;
+    margin-top: 24px;  /* ⬅️ baja más el título */
+    margin-top: 0px;  /* ⬅️ Se elimina el margen superior para evitar conflictos */
+    margin-bottom: 12px;
+    display: block;    /* evita colapso de márgenes */
+}
+
+/* texto bajo el título */
+.page-intro p {
+    color: var(--color-text-mid);
+    margin-bottom: 2rem;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* =======================================================
+   3. SECCIÓN QR
+   ======================================================= */
+
+.qr-cards-wrapper { 
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem; 
+    margin-bottom: 2rem;
+}
+
+.qr-functionalities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.scanner-card, .code-generator-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background-color: transparent; 
+    border-radius: var(--radius-base);
+    padding: 0; 
+    box-shadow: none; 
+}
+
+.scanner-card h3, .code-generator-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.scanner-area, .qr-code-display {
+    flex-grow: 1; 
+    height: 300px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.scanner-area {
+    border: 2px dashed #90CAF9;
+    background-color: #e3f2fd;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23658fdd' width='60px' height='60px'%3E%3Cpath d='M3 11h8V3H3zm2-6h4v4H5zm-2 10h8v8H3zm2 6h4v-4H5zm10-10h8V3h-8zm2-6h4v4h-4zm0 10h2v2h2v-2h2v2h2v-2h-2v-2h2v-2h-2v2h-2v-2h-2v2h-2v2h2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.scanner-instruction {
+    text-align: center;
+    color: #42a5f5; 
+    font-size: 0.9rem;
+    margin-top: 100px; 
+}
+
+.qr-code-display {
+    border: 1px solid #e0e0e0;
+    background-color: var(--color-bg-card);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='45' height='45' x='27.5' y='27.5' rx='5' fill='url(%23g1)'/%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%233928f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='50' y='53' font-family='Inter' font-size='3' fill='white' text-anchor='middle'%3EPARKID-KLD9YWGF%3C/text%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center calc(50% - 1.5rem);
+    background-size: 150px;
+}
+
+.qr-code-text {
+    font-size: 0.8rem;
+    color: var(--color-text-mid);
+    margin-top: 115px;
+}
+
+/* Botones */
+.primary-button, .secondary-button {
+    display: inline-block;
+    width: auto;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+    text-align: center;
+    border: none;
+}
+
+.primary-button {
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+}
+
+.primary-button:hover {
+    background-color: var(--primary-dark);
+}
+
+.secondary-button {
+    background: none;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+}
+
+.secondary-button:hover {
+    background-color: var(--primary-lightest);
+}
+
+/* =======================================================
+   4. KPIS
+   ======================================================= */
+
+.kpi-section {
+    margin-bottom: 2rem;
+}
+
+.kpi-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 0;
+}
+
+.kpi-item {
+    background-color: var(--color-bg-card);
+    padding: 1rem;
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.kpi-item figcaption {
+    font-size: 0.8rem;
+    color: var(--color-text-dark);
+    font-weight: 500;
+}
+
+.kpi-item data {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.kpi-item.success .kpi-icon { background-color: #e8f5e9; color: var(--color-kpi-success); }
+.kpi-item.danger .kpi-icon { background-color: #ffebee; color: var(--color-kpi-danger); }
+.kpi-item.info .kpi-icon { background-color: #e8eaf6; color: var(--color-kpi-info); }
+
+.kpi-item.success data { color: var(--color-kpi-success); }
+.kpi-item.danger data { color: var(--color-kpi-danger); }
+.kpi-item.info data { color: var(--color-kpi-info); }
+
+/* =======================================================
+   5. TABLA DE ACCESOS
+   ======================================================= */
+
+.access-log {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-md);
+    padding-bottom: 1px;
+}
+
+.access-log h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1.5rem 1.5rem 0.5rem; 
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data-table th, .data-table td {
+    padding: 0.8rem 1.5rem;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.data-table th {
+    background-color: var(--color-bg-card); 
+    color: var(--color-text-mid); 
+    font-weight: 600; 
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border-bottom: 1px solid #e5e7eb; 
+    text-align: left; 
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    text-align: center;
+}
+
+.badge {
+    background-color: #111827;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+.status-icon {
+    font-size: 1.1rem;
+}
+
+.status-icon.danger { color: var(--color-kpi-danger); }
+.status-icon.success { color: var(--color-kpi-success); }
+
+/* =======================================================
+   6. FOOTER
+   ======================================================= */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #9ca3af;
+    margin-top: auto;
+}
+
+/* =======================================================
+   RESPONSIVE
+   ======================================================= */
+@media (max-width: 900px) {
+    .qr-functionalities, .kpi-list {
+        grid-template-columns: 1fr; 
+    }
+}

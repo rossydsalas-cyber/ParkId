@@ -1,0 +1,209 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Parqueo - ParkID</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/gestionusuarios.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon" aria-hidden="true">P</span>
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <button class="user-profile-button" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                <p>Administrador</p>
+            </button>
+
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/PanelControl.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+</header>
+    <main class="user-management-main">
+
+    <section class="page-header-section">
+        <a href="{% url 'App_Pagina/PanelControl.html' %}" class="back-to-start-link">
+            &larr; Volver al inicio
+        </a>
+
+        <h1>Gestión de Usuarios</h1>
+        <p class="subtitle-text">Administra los usuarios del sistema de parqueadero</p>
+    </section>
+
+    <section class="user-list-card">
+        
+    <header class="card-header">
+    <h2>Lista de Usuarios</h2>
+    <a href="#modalAgregarUsuario" class="add-user-button">
+        <span aria-hidden="true">+</span> Agregar Usuario
+    </a>
+    </header>
+
+        <form class="search-form" role="search">
+            <label for="search-input" class="search-icon">🔍</label>
+            <input type="search" id="search-input" placeholder="Buscar por nombre, email o placa..." class="search-input">
+            </form>
+
+        <article class="users-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Documento</th>
+                        <th>Placa</th>
+                        <th>Membresía</th>
+                        <th>Vencimiento</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Juan Pérez</td>
+                        <td>juan@email.com</td>
+                        <td>Cédula de ciudadanía<br>0987654321</td>
+                        <td>ABC123</td>
+                        <td>Mensual</td>
+                        <td class="date-expires"><time datetime="2024-12-31">2024-12-31</time></td>
+                        <td><mark class="status-badge status-active">Activo</mark></td>
+                        <td class="table-actions">
+                            <a href="#modalAgregarUsuario" class="icon-btn edit-btn" aria-label="Editar usuario">📝</a>
+                            <a href="#confirmarEliminar" class="icon-btn delete-btn" aria-label="Eliminar usuario">🗑️</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>María García</td>
+                        <td>maria@email.com</td>
+                        <td>Cédula de ciudadanía<br>0987654321</td>
+                        <td>DEF456</td>
+                        <td>Anual</td>
+                        <td class="date-expires"><time datetime="2025-06-15">2025-06-15</time></td>
+                        <td><mark class="status-badge status-active">Activo</mark></td>
+                        <td class="table-actions">
+                            <button class="icon-btn edit-btn" aria-label="Editar usuario">📝</button>
+                            <button class="icon-btn delete-btn" aria-label="Eliminar usuario">🗑️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Carlos López</td>
+                        <td>carlos@email.com</td>
+                        <td>Tarjeta de identidad<br>1122334455</td>
+                        <td>GHI789</td>
+                        <td>Mensual</td>
+                        <td class="date-expires"><time datetime="2024-10-30">2024-10-30</time></td>
+                        <td><mark class="status-badge status-expired">Vencido</mark></td>
+                        <td class="table-actions">
+                            <button class="icon-btn edit-btn" aria-label="Editar usuario">📝</button>
+                            <button class="icon-btn delete-btn" aria-label="Eliminar usuario">🗑️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ana Martínez</td>
+                        <td>ana@email.com</td>
+                        <td>Cédula de ciudadanía<br>5544332211</td>
+                        <td>JKL012</td>
+                        <td>Trimestral</td>
+                        <td class="date-expires"><time datetime="2025-01-20">2025-01-20</time></td>
+                        <td><mark class="status-badge status-active">Activo</mark></td>
+                        <td class="table-actions">
+                            <button class="icon-btn edit-btn" aria-label="Editar usuario">📝</button>
+                            <button class="icon-btn delete-btn" aria-label="Eliminar usuario">🗑️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Pedro Rodríguez</td>
+                        <td>pedro@email.com</td>
+                        <td>Pasaporte<br>AB123456</td>
+                        <td>MNO345</td>
+                        <td>Mensual</td>
+                        <td class="date-expires"><time datetime="2024-09-15">2024-09-15</time></td>
+                        <td><mark class="status-badge status-inactive">Inactivo</mark></td>
+                        <td class="table-actions">
+                            <button class="icon-btn edit-btn" aria-label="Editar usuario">📝</button>
+                            <button class="icon-btn delete-btn" aria-label="Eliminar usuario">🗑️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+        
+        <footer>
+            <p>Mostrando 5 de 5 usuarios</p>
+        </footer>
+    </section>
+
+</main>
+</body>
+<section id="modalAgregarUsuario" class="modal-wrapper">
+    <article class="modal-content">
+        <h2>Nuevo Usuario</h2>
+        <p>Completa los datos del nuevo usuario</p>
+        
+        <form> 
+            <label for="nombre">Nombre Completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+            
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="juan@email.com" required>
+            
+            <label for="tipoDocumento">Tipo de Documento</label>
+            <select id="tipoDocumento" name="tipoDocumento" required>
+                <option value="">Seleccionar tipo</option>
+                <option value="cc">Cédula de Ciudadanía</option>
+                <option value="ce">Cédula Extrajerìa</option>
+                <option value="ti">Tarjeta de Identidad</option>
+                <option value="pasaporte">Pasaporte</option>
+                <option value="Permiso de Permanencia">PPT</option>
+            </select>
+
+            <label for="numDocumento">Número de Documento</label>
+            <input type="text" id="numDocumento" name="numDocumento" placeholder="1234567890" required>
+            
+            <label for="placaVehiculo">Placa del Vehículo</label>
+            <input type="text" id="placaVehiculo" name="placaVehiculo" placeholder="ABC123" required>
+
+            <label for="tipoMembresia">Tipo de Membresía</label>
+            <select id="tipoMembresia" name="tipoMembresia" required>
+                <option value="">Seleccionar</option>
+                <option value="mensual">Mensual</option>
+                <option value="trimestral">Trimestral</option>
+                <option value="anual">Semestral</option>
+                <option value="anual">Por Dìas</option>
+            </select>
+            
+            <label for="fechaVencimiento">Fecha de Vencimiento</label>
+            <input type="date" id="fechaVencimiento" name="fechaVencimiento" required>
+
+            <section class="modal-actions">
+                <button type="submit">Crear Usuario</button>
+            </section>
+        </form>
+
+        <a href="#" class="close-button" aria-label="Cerrar">&times;</a>
+    </article>
+</section>
+<section id="confirmarEliminar" class="modal-wrapper confirm-wrapper">
+    <article class="modal-content confirm-content">
+        <h2>Confirmar Eliminación</h2>
+        <p>¿Estás seguro de que deseas eliminar este usuario? Esta acción no se puede deshacer.</p>
+        
+        <section class="confirm-actions">
+            <a href="#" class="btn btn-cancelar">Cancelar</a>
+            <a href="#" class="btn btn-eliminar">Sí, Eliminar</a>
+        </section>
+
+        <a href="#" class="close-button" aria-label="Cerrar">&times;</a>
+    </article>
+</section>
+</html>

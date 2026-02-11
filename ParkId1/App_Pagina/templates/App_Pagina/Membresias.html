@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Panel de Control (Usuario)</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/membresias.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+
+    <section class="membresias-header">
+        <h2>Membresías</h2>
+        <p>Elige el plan que mejor se ajuste a tus necesidades</p>
+        <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="volver-inicio">← Volver al inicio</a>
+    </section>
+
+    <section class="planes-container">
+
+        <section class="plan-card">
+            <h3>Mensual</h3>
+            <p class="precio">$364k <span>/mes</span></p>
+
+            <ul class="beneficios">
+                <li>✔ Acceso ilimitado 24/7</li>
+                <li>✔ Zona de vehículo reservada</li>
+                <li>✔ Seguro de daños incluido</li>
+                <li>✔ Soporte técnico prioritario</li>
+            </ul>
+
+            <footer>
+                <a href="{% url 'App_Pagina/Metodospago.html' %}" class="btn-plan">Seleccionar plan</a>
+            </footer>
+        </section>
+
+        <section class="plan-card destacado">
+            <span class="etiqueta">Más popular</span>
+
+            <h3>Trimestral</h3>
+            <p class="precio">$983k <span>/3 meses</span></p>
+
+            <ul class="beneficios">
+                <li>✔ Todos los beneficios del plan mensual</li>
+                <li>✔ 15% de descuento</li>
+                <li>✔ Acceso a zonas premium</li>
+                <li>✔ Lavado de vehículo gratis 1x/mes</li>
+                <li>✔ Transferencia de membresía</li>
+            </ul>
+
+            <footer>
+                <a href="{% url 'App_Pagina/Metodospago.html' %}" class="btn-plan activo">Seleccionar plan</a>
+            </footer>
+        </section>
+
+        <section class="plan-card">
+            <h3>Semestral</h3>
+            <p class="precio">$1747k <span>/6 meses</span></p>
+
+            <ul class="beneficios">
+                <li>✔ Todos los beneficios del plan trimestral</li>
+                <li>✔ 20% de descuento</li>
+                <li>✔ Estación de carga eléctrica gratis</li>
+                <li>✔ Lavado de vehículo gratis 2x/mes</li>
+            </ul>
+
+            <footer>
+                <a href="{% url 'App_Pagina/Metodospago.html' %}" class="btn-plan">Seleccionar plan</a>
+            </footer>
+        </section>
+
+    </section>
+
+    <section class="personalizado">
+        <h3>¿Necesitas algo diferente?</h3>
+        <p>Crea una membresía personalizada según tus necesidades específicas</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'App_Pagina/MembresiaPersonalizadas.html' %}" class="btn-personalizado">Crear membresía personalizada</a>
+        </div>
+    </section>
+
+</main>
+    
+</body>
+</html>

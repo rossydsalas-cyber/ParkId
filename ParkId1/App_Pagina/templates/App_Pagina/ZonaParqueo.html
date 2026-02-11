@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Parqueo - ParkID</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/zonaparqueo.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon" aria-hidden="true">P</span>
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <button class="user-profile-button" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                <p>Administrador</p>
+            </button>
+
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/PanelControl.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="page-content">
+            
+            <nav class="breadcrumb">
+                <a href="{% url 'App_Pagina/PanelControl.html' %}" class="back-link">&larr; Volver al inicio</a>
+            </nav>
+            
+            <header class="page-header-info">
+                <h2 class="page-title">Zonas de Parqueo</h2>
+                <p class="page-description">Monitorea la disponibilidad y ocupación de cada zona</p>
+            </header>
+        
+            <section class="general-summary-card">
+                <article class="summary-item">
+                    <h3>Espacios Totales</h3>
+                    <p>200</p>
+                </article>
+                <article class="summary-item">
+                    <h3>Espacios Ocupados</h3>
+                    <p>135</p>
+                </article>
+                <article class="summary-item">
+                    <h3>Ocupación General</h3>
+                    <p>68%</p>
+                </article>
+            </section>
+        
+            <article class="data-container">
+                
+                <!-- DISTRIBUCIÓN POR TIPO -->
+                <section class="distribution-section">
+                    <h3>Distribución por Tipo</h3>
+                    
+                    <section class="cards-grid">
+                        
+                        <article class="occupancy-card card-car">
+                            <p class="card-header">
+                                <span class="icon-circle">🚗</span>
+                                <span class="availability-count">20 disponibles</span>
+                            </p>
+                            <h4>Carros</h4>
+                            <p class="progress-info">
+                                <span class="occupied-text">Ocupados: 80/100</span>
+                                <span class="percentage-text">80%</span>
+                            </p>
+                            <meter class="progress-bar-container" min="0" max="100" value="80"></meter>
+                        </article>
+        
+                        <article class="occupancy-card card-bike">
+                            <p class="card-header">
+                                <span class="icon-circle">🚲</span>
+                                <span class="availability-count">18 disponibles</span>
+                            </p>
+                            <h4>Bicicletas</h4>
+                            <p class="progress-info">
+                                <span class="occupied-text">Ocupados: 12/30</span>
+                                <span class="percentage-text">40%</span>
+                            </p>
+                            <meter class="progress-bar-container" min="0" max="100" value="40"></meter>
+                        </article>
+        
+                        <article class="occupancy-card card-moto">
+                            <p class="card-header">
+                                <span class="icon-circle">🛵</span>
+                                <span class="availability-count">15 disponibles</span>
+                            </p>
+                            <h4>Motos</h4>
+                            <p class="progress-info">
+                                <span class="occupied-text">Ocupados: 35/50</span>
+                                <span class="percentage-text">70%</span>
+                            </p>
+                            <meter class="progress-bar-container" min="0" max="100" value="70"></meter>
+                        </article>
+        
+                        <article class="occupancy-card card-ev">
+                            <p class="card-header">
+                                <span class="icon-circle">⚡</span>
+                                <span class="availability-count">12 disponibles</span>
+                            </p>
+                            <h4>Vehículos Eléctricos</h4>
+                            <p class="progress-info">
+                                <span class="occupied-text">Ocupados: 8/20</span>
+                                <span class="percentage-text">40%</span>
+                            </p>
+                            <meter class="progress-bar-container" min="0" max="100" value="40"></meter>
+                        </article>
+
+                        <article class="real-time-status">
+                            <p>
+                                <span class="status-indicator"></span>
+                                Actualizando en tiempo real — <time>Última actualización: Ahora</time>
+                            </p>
+                        </article>
+
+                    </section>
+                </section>
+        
+                <!-- SECCIÓN SIN GRÁFICO -->
+                <section class="chart-section">
+                    <h3>Gráfico de Ocupación</h3>
+
+                    <!-- Aquí puedes poner tu imagen -->
+                    <figure class="pie-chart-container">
+                        <img src="{% static 'App_Pagina/image/ZonaParqueo_Torta.png' %}" class="grafico-img" alt="Gráfico de Ocupación">
+                    </figure>
+
+                </section>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; 2023 ParkID System v1.0</small>
+    </footer>
+
+</body>
+</html>

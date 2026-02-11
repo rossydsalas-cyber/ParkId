@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Modificar Información</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/crearcuenta.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="#"><span class="menu-icon">🔔</span> Notificaciones</a></li>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="form-card">
+
+        <article class="card-titles">
+            <h2>Modificar información</h2>
+            <p class="info-text">Actualiza tus datos personales y de tu vehículo.</p>
+        </article>
+
+        <section class="form-section">
+            
+            <form class="edit-profile-form">
+
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="nombre">Nombres y apellidos <small>(No editable)</small></label>
+                        <input id="nombre" type="text" value="👤 Juan Pérez" readonly>
+                    </fieldset>
+
+                    <fieldset class="input-field">
+                        <label for="tipo-doc">Tipo de documento <small>(No editable)</small></label>
+                        <input id="tipo-doc" type="text" value="🪪 Cédula de Ciudadanía" readonly>
+                    </fieldset>
+                </article>
+
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="num-doc">Número de documento <small>(No editable)</small></label>
+                        <input id="num-doc" type="text" value="🪪 1234567890" readonly>
+                    </fieldset>
+
+                    <fieldset class="input-field">
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" type="email" value="✉️ juan.perez@email.com">
+                    </fieldset>
+                </article>
+
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="contacto">Contacto</label>
+                        <input id="contacto" type="tel" value="📞 3001234567">
+                    </fieldset>
+
+                    <fieldset class="input-field select-wrap">
+                        <label for="tipo-vehiculo">Tipo de vehículo</label>
+                        <select id="tipo-vehiculo">
+                            <option selected>Automóvil</option>
+                            <option>Motocicleta</option>
+                            <option>Bicicleta</option>
+                            <option>Scooter</option>
+                            <option>Moto Eléctrica</option>
+                        </select>
+                    </fieldset>
+                </article>
+
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="placa">Placa</label>
+                        <input id="placa" type="text" value="🚗 ABC123">
+                    </fieldset>
+                </article>
+                
+                <section class="full-width-section separator-line">
+                    <h3 class="section-title">Cambiar contraseña <small>(opcional)</small></h3>
+                </section>
+                
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="nueva-pass">Nueva contraseña</label>
+                        <input id="nueva-pass" type="password" placeholder="🔒 ********">
+                    </fieldset>
+
+                    <fieldset class="input-field">
+                        <label for="confirmar-pass">Confirmar contraseña</label>
+                        <input id="confirmar-pass" type="password" placeholder="🔒 ********">
+                    </fieldset>
+                </article>
+                
+                <button type="submit">Guardar cambios</button>
+                
+            </form>
+
+            <p class="login-link">
+                <a href="{% url 'App_Pagina/panel_control_usu.html' %}">Volver al inicio sin guardar</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 ParkID. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const userProfileButton = document.querySelector('.user-profile-button');
+            const userDropdownMenu = document.getElementById('user-dropdown-menu');
+
+            if (userProfileButton && userDropdownMenu) {
+                userProfileButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    const isExpanded = userProfileButton.getAttribute('aria-expanded') === 'true';
+                    userProfileButton.setAttribute('aria-expanded', !isExpanded);
+                    userDropdownMenu.hidden = isExpanded;
+                });
+
+                document.addEventListener('click', function () {
+                    userProfileButton.setAttribute('aria-expanded', 'false');
+                    userDropdownMenu.hidden = true;
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

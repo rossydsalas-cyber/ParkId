@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Panel de Control (Usuario)</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/cancelar.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+                <section class="page-header-section">
+        <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="back-to-start-link">
+            &larr; Volver al inicio
+        </a>
+        <section class="cancel-modal" aria-labelledby="titulo-cancelar">
+            <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="titulo-cancelar">
+
+                <header>
+                    <h2 id="titulo-cancelar">Cancelar membresía</h2>
+                    <p class="sub">¿Estás seguro de querer cancelar tu plan?</p>
+                </header>
+
+                <section class="content">
+
+                    <p class="warning" role="status">⚠️ Advertencia</p>
+
+                    <fieldset class="effects">
+                        <legend>Al cancelar tu membresía:</legend>
+                        <ul class="effects-list">
+                            <li>Perderás acceso a tu zona de parqueo asignada</li>
+                            <li>No podrás acceder a las instalaciones después de la fecha de vencimiento</li>
+                            <li>No se realizarán reembolsos por días no utilizados</li>
+                            <li>Deberás pagar una nueva membresía para volver a acceder</li>
+                        </ul>
+                    </fieldset>
+
+                    <p class="strong-note">
+                        Una vez cancelada la membresía, no podrás acceder a los beneficios del parqueadero.
+                    </p>
+
+                    <form class="confirm-form" action="#" method="post" novalidate>
+                        <label class="confirm-label">
+                            <input type="checkbox" name="confirmo" required aria-required="true">
+                            <span>
+                                Confirmo que he leído y entendido las consecuencias de cancelar mi membresía y
+                                deseo proceder con la cancelación.
+                            </span>
+                        </label>
+
+                        <footer class="modal-actions">
+                            <button type="button" class="btn ghost">No, mantener mi membresía</button>
+                            <button type="submit" class="btn danger">Sí, cancelar membresía</button>
+                        </footer>
+                    </form>
+
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <footer style="padding:1rem 0; text-align:center; color:#6b7280;">
+        <p style="font-size:0.9rem;">© ParkID - Panel de Control</p>
+    </footer>
+
+</body>
+</html>

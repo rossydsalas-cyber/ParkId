@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Panel de Control (Usuario)</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/panel_control_usu.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="dashboard-grid">
+        
+        <section class="welcome-banner">
+            <h2>¡Hola, Juan Pérez! 👋</h2>
+            <p>Bienvenido a tu panel de control de ParkID</p>
+        </section>
+        
+        <section class="status-kpi-grid">
+            
+            <article class="membership-status">
+                
+                <header class="membership-header">
+                    <h3>Membresía actual</h3>
+                    <mark class="badge-semestral">Semestral</mark>
+                </header>
+                
+                <section class="membership-details-content">
+                    
+                    <figure class="days-indicator">
+                        <p class="days-value">135<small>días</small></p>
+                        <figcaption>Vigencia<br>18/06/2025 - 18/12/2025</figcaption>
+                    </figure>
+                    
+                    <section class="last-access-info">
+                        <h4>Último acceso</h4>
+                        <strong>Hoy, 8:20 AM</strong>
+                        <p>Automóvil</p>
+                    </section>
+
+                </section>
+                
+                <aside class="expiration-alert">
+                    <p class="alert-message">
+                        <span class="icon">⚠️</span>
+                        Tu membresía vence en **2 días**
+                    </p>
+                    <a href="{% url 'App_Pagina/Membresias.html' %}" class="renew-button">Renovar ahora</a>
+                </aside>
+            </article>
+            
+            <section class="kpi-group">
+                
+                <article class="stat-card stat-access">
+                    <figure class="stat-icon-box green-bg-light">
+                        <span class="icon-access">🟢</span>
+                    </figure>
+                    <data class="stat-value" value="156">156</data>
+                    <p class="stat-label">Accesos totales</p>
+                </article>
+                
+                <article class="stat-card stat-expense">
+                    <figure class="stat-icon-box purple-bg-light">
+                        <span class="icon-expense">💳</span>
+                    </figure>
+                    <data class="stat-value" value="672000">$672k</data>
+                    <p class="stat-label">Gasto total</p>
+                </article>
+                
+            </section>
+        </section>
+        
+        <section class="action-grid" aria-label="Acciones rápidas de membresía">
+            
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="action-button blue-border">
+                <span class="button-icon icon-renew">🔄</span>
+                <p>Renovar membresía</p>
+            </a>
+            
+            <a href="{% url 'App_Pagina/Metodospago.html' %}" class="action-button purple-border">
+                <span class="button-icon icon-add-payment">💳</span>
+                <p>Agregar método de pago</p>
+            </a>
+            
+            <a href="{% url 'App_Pagina/Cancelar.html' %}" class="action-button red-border">
+                <span class="button-icon icon-cancel">❌</span>
+                <p>Cancelar membresía</p>
+            </a>
+            
+            <a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}" class="action-button purple-border-2">
+                <span class="button-icon icon-modify">👤</span>
+                <p>Modificar información personal</p>
+            </a>
+            
+            <a href="{% url 'App_Pagina/HistorialPago.html' %}" class="action-button cyan-border">
+                <span class="button-icon icon-history">📜</span>
+                <p>Historial de pagos</p>
+            </a>
+            
+            <a href="{% url 'App_Pagina/MembresiaPersonalizadas.html' %}" class="action-button green-border">
+                <span class="button-icon icon-custom">🔑</span>
+                <p>Membresía personalizada</p>
+            </a>
+        </section>
+        
+    </main>
+    
+    <script>
+        const userButton = document.querySelector('.user-profile-button');
+        const dropdownMenu = document.getElementById('user-dropdown-menu');
+
+        // Función para abrir/cerrar el menú
+        function toggleDropdown() {
+            const isHidden = dropdownMenu.hasAttribute('hidden');
+            if (isHidden) {
+                dropdownMenu.removeAttribute('hidden');
+                userButton.setAttribute('aria-expanded', 'true');
+            } else {
+                dropdownMenu.setAttribute('hidden', '');
+                userButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        userButton.addEventListener('click', toggleDropdown);
+
+        // Cerrar el menú si se hace clic fuera
+        document.addEventListener('click', (event) => {
+            const isClickInside = userButton.contains(event.target) || dropdownMenu.contains(event.target);
+            if (!dropdownMenu.hasAttribute('hidden') && !isClickInside) {
+                dropdownMenu.setAttribute('hidden', '');
+                userButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+</body>
+</html>

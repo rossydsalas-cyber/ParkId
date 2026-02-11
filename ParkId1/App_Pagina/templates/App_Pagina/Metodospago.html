@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Métodos de Pago</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/Metodospago.css' %}"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header"> 
+        <h1>
+            <span class="logo-icon">P</span> 
+            ParkID
+        </h1>
+
+        <nav class="user-menu-container">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'App_Pagina/Membresias.html' %}" class="nav-link">Membresías</a>
+            
+            <button class="user-profile-button" aria-expanded="false" aria-controls="user-dropdown-menu">
+                <span class="avatar-circle">👤</span>
+                Juan Pérez
+            </button>
+            
+            <ul id="user-dropdown-menu" class="dropdown-menu" hidden>
+                <li><a href="{% url 'App_Pagina/modificar_informacion_usu.html' %}"><span class="menu-icon">👤</span> Mi cuenta</a></li>
+                <li><a href="{% url 'App_Pagina/HistorialPago.html' %}"><span class="menu-icon">⚙️</span> Historial</a></li>
+                <li class="separator"></li>
+                <li><a href="{% url 'App_Pagina/IniciarSesion.html' %}" class="logout-link"><span class="menu-icon">➡️</span> Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="payment-methods-main">
+        
+        <section class="page-header-section">
+            <a href="{% url 'App_Pagina/panel_control_usu.html' %}" class="back-to-start-link">
+                &larr; Volver al inicio
+            </a>
+
+            <h1 class="centered-title">Métodos de pago</h1>
+            <p class="subtitle-text centered-subtitle">Gestiona tus tarjetas y cuentas bancarias</p>
+        </section>
+
+        <article class="main-content-card saved-methods-wrapper"> 
+            <section class="saved-methods-section">
+                <h2>Métodos guardados</h2>
+    
+                <article class="payment-card-item">
+                    <section class="payment-card visa">
+                        <span class="card-icon">💳</span>
+                        <section class="card-details">
+                            <p class="card-info">
+                                <strong>Visa</strong> **** <strong>4532</strong>
+                            </p>
+                            <time datetime="2026-12">Vence: 12/26</time>
+                        </section>
+                        <button class="delete-button">Eliminar</button>
+                    </section>
+                </article>
+    
+                <article class="payment-card-item">
+                    <section class="payment-card mastercard">
+                        <span class="card-icon">💳</span>
+                        <section class="card-details">
+                            <p class="card-info">
+                                <strong>Mastercard</strong> **** <strong>8765</strong>
+                            </p>
+                            <time datetime="2027-09">Vence: 09/27</time>
+                        </section>
+                        <button class="delete-button">Eliminar</button>
+                    </section>
+                </article>
+            </section>
+        </article>
+
+        <article class="main-content-card add-method-wrapper">
+            <section class="add-new-method-section">
+                <h2>Agregar nuevo método de pago</h2>
+    
+                <nav class="add-options-container">
+                    <a href="#form-tarjeta" class="add-option-button card-option">
+                        <span class="option-icon">💳</span>
+                        <p>
+                            <strong>Tarjeta</strong><br>
+                            Crédito/Débito
+                        </p>
+                    </a>
+    
+                    <a href="#info-pse" class="add-option-button pse-option">
+                        <span class="option-icon">🏦</span>
+                        <p>
+                            <strong>PSE</strong><br>
+                            Transferencia
+                        </p>
+                    </a>
+                </nav>
+    
+                <section class="card-form-section" id="form-tarjeta">
+    
+                    <p class="form-label">Número de tarjeta</p>
+                    <input type="text" class="form-input" placeholder="1234 5678 9012 3456">
+    
+                    <p class="form-label">Nombre en la tarjeta</p>
+                    <input type="text" class="form-input" placeholder="Juan Pérez">
+    
+                    <section class="row-two">
+                        <section class="col">
+                            <p class="form-label">Fecha de vencimiento</p>
+                            <input type="text" class="form-input small-input" placeholder="MM/AA">
+                        </section>
+    
+                        <section class="col">
+                            <p class="form-label">CVV</p>
+                            <input type="text" class="form-input small-input" placeholder="123">
+                        </section>
+                    </section>
+    
+                    <p class="form-check">
+                        <input type="checkbox" id="auto-renew" checked>
+                        <label for="auto-renew">Esta tarjeta se usará automáticamente para renovaciones de membresía</label>
+                    </p>
+    
+                    <section class="form-actions">
+                        <a href="#" class="cancel-button">Cancelar</a>
+                        <button class="save-card-button">Guardar tarjeta</button>
+                    </section>
+    
+                </section>
+
+                <section class="pse-info-section" id="info-pse">
+                    <span class="pse-icon-large">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </span>
+                    <p class="pse-message">
+                        PSE no permite guardar métodos de pago. Deberás autorizarlo cada vez.
+                    </p>
+                </section>
+    
+            </section>
+        </article>
+    
+    </main>
+    
+</body>
+</html>

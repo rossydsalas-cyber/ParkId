@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkID - Crear Cuenta</title>
+    <link rel="stylesheet" href="{% static 'App_Pagina/css/crearcuenta.css' %}"> 
+</head>
+<body>
+
+    <header class="app-header">
+        <span class="logo">P</span>
+        <h1>ParkID</h1> </header>
+
+    <main class="form-card">
+        
+        <article class="card-titles">
+            <h2>Crear cuenta</h2>
+            <p class="info-text">Completa tus datos para registrarte.</p>
+        </article>
+        
+        <section class="form-section">
+            
+            <form action="#mensaje-error-activar" method="get">
+                
+                <article class="input-row">
+                    <fieldset class="input-field select-wrap">
+                        <label for="nombres">Nombres y apellidos</label>
+                        <input type="text" id="nombres" placeholder="👤 Juan" required>
+                    </fieldset>
+                    <fieldset class="input-field select-wrap">
+                        <label for="tipo-doc">Tipo de documento</label>
+                        <select id="tipo-doc">
+                            <option value="">Seleccionar</option>
+                            <option value="cc">Cédula Ciudadanía</option>
+                            <option value="ce">Cédula Extranjería</option>
+                            <option value="pas">Pasaporte</option>
+                            <option value="ti">Tarjeta de Indentidad</option>
+                            <option value="Permiso de Permanencia">PPT</option>
+                        </select>
+                    </fieldset>
+                </article>
+
+                <article class="input-row">
+                    <fieldset class="input-field select-wrap">
+                        <label for="num-doc">Número de documento</label>
+                        <input type="number" id="num-doc" placeholder="🆔 1234567890" required>
+                    </fieldset>
+                    <fieldset class="input-field select-wrap">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" placeholder="✉️ ejemplo@correo.com" required>
+                    </fieldset>
+                </article>
+                
+                <article class="input-row">
+                    <fieldset class="input-field select-wrap">
+                        <label for="telefono">Teléfono</label>
+                        <input type="number" id="telefono" placeholder="📞 3001234567" required>
+                    </fieldset>
+                    <fieldset class="input-field select-wrap">
+                        <label for="tipo-vehiculo">Tipo de vehículo</label>
+                        <select id="tipo-vehiculo">
+                            <option value="">Seleccionar</option>
+                            <option value="carro">Automóvil</option>
+                            <option value="moto">Motocicleta</option>
+                            <option value="bici">Bicicleta</option>
+                            <option value="elec">Scooter</option>
+                            <option value="elec">Moto Elèctrica</option>
+                        </select>
+                    </fieldset>
+                </article>
+
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="placa">Placa</label>
+                        <input type="text" id="placa" placeholder="🚗 ABC123" required>
+                    </fieldset>
+                    <fieldset class="input-field">
+                        <label for="contrasena">Contraseña</label> 
+                        <input type="password" id="contrasena" placeholder="🔒 ********" required>
+                    </fieldset>
+                </article>
+                
+                <article class="input-row">
+                    <fieldset class="input-field">
+                        <label for="confirmar-contrasena">Confirmar contraseña</label> 
+                        <input type="password" id="confirmar-contrasena" placeholder="🔒 ********" required>
+                    </fieldset>
+                </article>
+                
+                <section class="full-width-section separator-line checkbox-toggle-wrapper">
+                    <label class="checkbox-group" for="toggle-segundo-vehiculo">
+                        <input type="checkbox" name="segundo-vehiculo-toggle" id="toggle-segundo-vehiculo">
+                        Tengo un segundo vehículo
+                    </label>
+                </section>
+                
+                <article class="segundo-vehiculo-campos">
+                    <article class="input-row">
+                        <fieldset class="input-field select-wrap">
+                            <label for="tipo-vehiculo2">Tipo de vehículo 2</label>
+                            <select id="tipo-vehiculo2">
+                                <option value="">Seleccionar</option>
+                                <option value="carro">Automóvil</option>
+                            <option value="moto">Motocicleta</option>
+                            <option value="bici">Bicicleta</option>
+                            <option value="elec">Scooter</option>
+                            <option value="elec">Moto Elèctrica</option>
+                            </select>
+                        </fieldset>
+                        <fieldset class="input-field">
+                            <label for="placa2">Placa 2</label>
+                            <input type="text" id="placa2" placeholder="🚗 XYZ789" required>
+                        </fieldset>
+                    </article>
+                </article>
+
+                <section class="full-width-section terms-section">
+                    <label class="checkbox-group">
+                        <input type="checkbox" name="terminos" required>
+                        Acepto los términos y condiciones
+                    </label>
+                </section>
+
+                <button type="submit">Crear cuenta</button>
+            </form>
+            
+            <p class="login-link">
+                ¿Ya tienes cuenta? <a href="{% url 'App_Pagina/IniciarSesion.html' %}">Iniciar sesión</a>
+            </p>
+        </section>
+
+        <a href="#" id="mensaje-error-activar">
+            <output id="mensaje-error">
+                <span>&#9888;</span> 
+                <strong>¡Error de validación!</strong>
+                <p>Por favor, complete todos los campos requeridos.</p>
+            </output>
+        </a>
+        
+    </main>
+
+    <footer>
+        &copy; 2025 ParkID. Todos de dercicos reservados.
+    </footer>
+
+</body>
+</html>
